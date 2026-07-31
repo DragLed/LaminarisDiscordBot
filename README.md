@@ -1,37 +1,20 @@
 # Laminaris Bot
 
-```{=html}
 <p align="center">
-```
-`<img src="https://img.shields.io/badge/Python-3.11%2B-blue?style=for-the-badge" alt="Python">`{=html}
-`<img src="https://img.shields.io/badge/Discord-Bot-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord Bot">`{=html}
-`<img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status">`{=html}
-```{=html}
+  <img src="https://img.shields.io/badge/Python-3.11%2B-blue?style=for-the-badge" alt="Python">
+  <img src="https://img.shields.io/badge/Discord-Bot-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord Bot">
+  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status">
 </p>
-```
-```{=html}
+
 <p align="center">
-```
-Discord-бот для сервера `<b>`{=html}Laminaris`</b>`{=html}, созданный
-для автоматизации процессов, удобного взаимодействия с пользователями и
-расширения возможностей сервера.
-```{=html}
+  Discord-бот для сервера <b>Laminaris</b>, созданный для автоматизации процессов, удобного взаимодействия с пользователями и расширения возможностей сервера.
 </p>
-```
-```{=html}
+
 <p align="center">
-```
-`<a href="https://github.com/DragLed">`{=html}Автор проекта`</a>`{=html}
-· `<a href="https://discord.gg/Qq267zuRN">`{=html}Discord-сервер
-Laminaris`</a>`{=html}
-```{=html}
+  <a href="https://github.com/DragLed">Автор проекта</a> · <a href="https://discord.gg/Qq267zuRN">Discord-сервер Laminaris</a>
 </p>
-```
-Discord-бот для проекта **Laminaris**, который автоматизирует приём
-заявок на Minecraft-сервер и заявок в команду проекта. Бот создаёт
-приватные тикет-каналы, сохраняет тикеты в SQLite, отправляет красивые
-Discord UI-сообщения, ведёт логи решений и при принятии заявки на сервер
-добавляет игрока в whitelist через RCON.
+
+### Discord-бот для проекта Laminaris, который автоматизирует приём заявок на Minecraft-сервер и заявок в команду проекта. Бот создаёт приватные тикет-каналы, сохраняет тикеты в SQLite, отправляет красивые Discord UI-сообщения, ведёт логи решений и при принятии заявки на сервер добавляет игрока в whitelist через RCON.
 
 ## Возможности
 
