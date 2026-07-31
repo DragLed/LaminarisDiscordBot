@@ -6,7 +6,7 @@ import discord
 class TicketLSEmbed():
     @staticmethod
     async def send(interaction):
-        layout = ui.LayoutView()
+        layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.green())
 
         container.add_item(ui.TextDisplay(f"# {interaction.user.mention} Поздравляем! Ваша заявка была принята."))

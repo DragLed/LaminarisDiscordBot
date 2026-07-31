@@ -1,11 +1,15 @@
 from discord import ui
 import discord
 
+from Repository.database.TicketRepository import TicketRepository
+
+TicketRepository = TicketRepository()
+
 
 class TicketEmbed():
     @staticmethod
-    async def send(interaction, channel, number_ticket, answers):
-        layout = ui.LayoutView()
+    async def send(interaction, channel, number_ticket, answers, ticket_id):
+        layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.green())
 
         container.add_item(ui.TextDisplay(f"# Заявка - {interaction.user.global_name}"))
@@ -28,13 +32,22 @@ class TicketEmbed():
             container.add_item(ui.TextDisplay(f"** {answer} **"))
             container.add_item(ui.TextDisplay(answers[answer]))
             container.add_item(ui.Separator())
-        from Repository.request_server.ui.button.index import EditTicketButton, ClaimTicketButton, CloseTicketButton
+        from Repository.request_server.ui.button.index import EditTicketButton, ClaimTicketButton, CloseTicketButton, TakeToWorkTicketButton, TakeToWorkTicketButtonDisable
+
         
-        row = ui.ActionRow(
-                    EditTicketButton(answers, interaction.user),
-                    ClaimTicketButton(interaction.user, answers["Ваш игровой никнейм"]),
-                    CloseTicketButton(interaction.user)              
-                )
+        staff = TicketRepository.check_staff_in_ticket(ticket_id=ticket_id)  
+        
+        
+        row = ui.ActionRow(EditTicketButton(interaction.user, ticket_id))
+
+        if not staff:
+            row.add_item(TakeToWorkTicketButton(ticket_id))   
+        else:
+            member = interaction.guild.get_member(staff)
+            row.add_item(TakeToWorkTicketButtonDisable(member.global_name))
+            row.add_item(ClaimTicketButton(interaction.user, answers["Ваш игровой никнейм"], ticket_id))
+            row.add_item(CloseTicketButton(interaction.user, ticket_id))
+        
         container.add_item(row)
 
         layout.add_item(container)

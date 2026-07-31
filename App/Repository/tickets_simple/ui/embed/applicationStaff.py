@@ -10,7 +10,7 @@ TicketRepository = TicketRepository()
 class TicketApplicationEmbed:
     @staticmethod
     async def send(channel):
-        layout = ui.LayoutView()
+        layout = ui.LayoutView(timeout=None)
         container = ui.Container(
             accent_color=discord.Colour.green()
         )
@@ -134,15 +134,17 @@ class StaffApplicationSelect(ui.Select):
         nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
         channel = await CreateTextChannel(nameTextChannel, interaction)
 
-        TicketRepository.add_ticket(
-                            user_id=interaction.user.id,
+        ticket_id = TicketRepository.add_ticket(
+                            guild_id=interaction.guild.id,
                             channel_id=channel.id,
+                            author_id=interaction.user.id, 
                             ticket_type=ticket_type,
+                            status="Открыт",
                             created_at=created_at
                         )
 
-        from Repository.request_staff.ui.embed.ticket import TicketEmbed
-        await TicketEmbed().send(interaction, channel, ticket_type)
+        from Repository.tickets_simple.ui.embed.ticket import TicketEmbed
+        await TicketEmbed().send(interaction, channel, ticket_id)
 
         member = interaction.user
         await channel.set_permissions(
@@ -150,6 +152,13 @@ class StaffApplicationSelect(ui.Select):
                     view_channel=True,
                     send_messages=True
                 )
+
+        TicketRepository.add_user(
+            ticket_id=ticket_id, 
+            user_id=interaction.user.id, 
+            role="author",
+            joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            )
 
         await interaction.edit_original_response(
                     content=f"Тикет создан! {channel.mention}"

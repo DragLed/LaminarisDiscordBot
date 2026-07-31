@@ -66,38 +66,41 @@ class TicketModal(ui.Modal):
             self.add_item(text_input)
 
 
-    
-
     async def on_submit(self, interaction: discord.Interaction):
 
         await interaction.response.send_message(
                     "Laminaris Bot рабоатает ...", ephemeral=True
                 )
 
-        answers = {}
-
-        for item in self.children:
-            answers[item.custom_id] = item.value
-
+        
 
         number = TicketRepository.count_tickets()
-        
-
-        
 
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         nameTextChannel =f"Тикет-{"Заявка на сервер"}-{(number + 1):04d}"
         channel = await CreateTextChannel(nameTextChannel,interaction)
 
-        TicketRepository.add_ticket(
-                    user_id=interaction.user.id,
+        ticket_id = TicketRepository.add_ticket(
+                    guild_id = interaction.guild.id,
                     channel_id=channel.id,
+                    author_id=interaction.user.id,
                     ticket_type="Заявка на сервер",
+                    status="Открыт",
                     created_at=created_at
                 )
 
-        await TicketEmbed().send(interaction, channel, number+1, answers)
+        answers = {}
+        
+        for item in self.children:
+            answers[item.custom_id] = item.value
+            TicketRepository.add_answers(
+                ticket_id=ticket_id,
+                question_text=item.custom_id,
+                answer=item.value
+            )
+
+        await TicketEmbed().send(interaction, channel, number+1, answers, ticket_id)
 
         member = interaction.user
         await channel.set_permissions(
@@ -105,18 +108,23 @@ class TicketModal(ui.Modal):
             view_channel=True,
             send_messages=True
         )
+
+        TicketRepository.add_user(
+            ticket_id=ticket_id,
+            user_id=member.id,
+            role="author",
+            joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        )
         
         await interaction.edit_original_response(
             content=f"Тикет создан! {channel.mention}"
             )   
 
-
-
 class TicketEditModal(ui.Modal):
-    def __init__(self, answers: dict):
+    def __init__(self, ticket_id):
         super().__init__(title="Заполните анкету",timeout=None)
 
-        self.answers=answers
+        self.ticket_id = ticket_id
 
         self.question = {
             "1": {
@@ -161,7 +169,10 @@ class TicketEditModal(ui.Modal):
 
         for i in range(1, len_question + 1):
             question = self.question[str(i)]
-            question["default"] = answers.get(question["id"], "")
+            question["default"] = TicketRepository.get_answer(
+                ticket_id=self.ticket_id,
+                question_text=question["id"]
+                )
         
         for i in range(1, len_question+1):
             text_input = ui.TextInput(
@@ -187,13 +198,20 @@ class TicketEditModal(ui.Modal):
         await interaction.response.send_message(
                     "Laminaris Bot рабоатает ...", ephemeral=True
                 )
-
+        
         answers = {}
+
+        TicketRepository.delete_all_answers(ticket_id=self.ticket_id)
 
         for item in self.children:
             answers[item.custom_id] = item.value
+            TicketRepository.add_answers(
+                            ticket_id=self.ticket_id,
+                            question_text=item.custom_id,
+                            answer=item.value
+                        )
 
-        await TicketEmbed().send(interaction, interaction.channel, interaction.channel.name.split("-")[-1], answers)
+        await TicketEmbed().send(interaction, interaction.channel, self.ticket_id, answers, self.ticket_id)
 
         await interaction.edit_original_response(
             content="Тикет изменён"
