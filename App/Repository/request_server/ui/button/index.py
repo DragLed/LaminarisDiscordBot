@@ -5,6 +5,10 @@ import discord
 from Repository.request_server.ui.embed.ls import  TicketLSEmbed
 from Repository.request_server.ui.embed.logs import LogsEmbed
 
+from config.ids import LOG_CHANNEL as channel_id
+from config.ids import UNVERIFIED_ROLE as old_member_role
+from config.ids import MEMBER_ROLE as member_role
+from config.ids import STAFF_ROLE as staff_role
 
 
 from Repository.request_server.ui.modal.index import TicketModal, TicketEditModal
@@ -18,7 +22,7 @@ class CreateTicketButton(ui.Button):
         )
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(1531444254034100337) 
+        owner_role = interaction.guild.get_role(old_member_role) 
 
         if owner_role in interaction.user.roles:
             await interaction.response.send_modal(TicketModal())
@@ -60,7 +64,7 @@ class ClaimTicketButton(ui.Button):
         self.nickname = nickname
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(1531463991967092856) 
+        owner_role = interaction.guild.get_role(staff_role) 
 
         if owner_role in interaction.user.roles:
             await interaction.response.send_message("Подтвердите принятие тикета",view=ClaimTicketBtn(self.owner, self.nickname))
@@ -82,8 +86,8 @@ class ClaimTicketBtn(ui.View):
     async def first_button_callback(self, interaction, button):
 
         member = self.owner
-        old_role = interaction.guild.get_role(1531444254034100337)
-        new_role = interaction.guild.get_role(1529905110317142036) 
+        old_role = interaction.guild.get_role(old_member_role)
+        new_role = interaction.guild.get_role(member_role) 
 
         sendCommandRcon(f"whitelist add {self.nickname}") 
 
@@ -94,7 +98,7 @@ class ClaimTicketBtn(ui.View):
 
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
         guild = interaction.guild
-        channel = guild.get_channel(1529900459769462914)
+        channel = guild.get_channel(channel_id)
         await LogsEmbed.send(interaction, channel,self.owner, "Принят")
 
         
@@ -110,7 +114,7 @@ class CloseTicketButton(ui.Button):
         self.owner = owner
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(1531463991967092856) 
+        owner_role = interaction.guild.get_role(staff_role) 
         
         if owner_role in interaction.user.roles:
             await interaction.response.send_message("Подтвердите отклонение тикета",view=CloseTicketBtn(self.owner))
@@ -135,7 +139,7 @@ class CloseTicketBtn(ui.View):
         
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
         guild = interaction.guild
-        channel = guild.get_channel(1529900459769462914)
+        channel = guild.get_channel(channel_id)
         await LogsEmbed.send(interaction, channel,self.owner, "Отклонён")
         
 

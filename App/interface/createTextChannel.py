@@ -1,6 +1,9 @@
+from config.ids import TICKETS_CATEGORY as channel_category_id
+
+
 async def CreateTextChannel(name, interaction):
     guild = interaction.guild
-    channel_category = guild.get_channel(1531417243748139109)
+    channel_category = guild.get_channel(channel_category_id)
     
     try:
         channel = await guild.create_text_channel(

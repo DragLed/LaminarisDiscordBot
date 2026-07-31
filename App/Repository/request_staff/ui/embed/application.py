@@ -124,26 +124,20 @@ class StaffApplicationSelect(ui.Select):
 
         if value == "designer":
             ticket_type = "Заявка на Дизайнера"
-            nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
-
         elif value == "content_creator":
             ticket_type ="Заявка на Контент Мейкера"
-            nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
-
         elif value == "helper":
             ticket_type ="Заявка на Хелпера"
-            nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
-
         elif value == "tech_specialist":
             ticket_type ="Заявка на Тех Специалиста"
-            nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
 
+        nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
         channel = await CreateTextChannel(nameTextChannel, interaction)
 
         TicketRepository.add_ticket(
                             user_id=interaction.user.id,
                             channel_id=channel.id,
-                            ticket_type="Заявка на сервер",
+                            ticket_type=ticket_type,
                             created_at=created_at
                         )
 

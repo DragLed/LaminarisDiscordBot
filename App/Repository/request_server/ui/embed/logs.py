@@ -25,6 +25,7 @@ class LogsEmbed():
         container.add_item(ui.TextDisplay("🎯 ** Цель тикета: ** Заявка на сервер \n\n"))
         container.add_item(ui.TextDisplay(f"🕒 ** Закрыт: ** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} \n\n"))
         container.add_item(ui.TextDisplay(f"🔒 ** Закрыл: ** {interaction.user.mention} \n\n"))
+        
 
         layout.add_item(container)
         await interaction.channel.delete()

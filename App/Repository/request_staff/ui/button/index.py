@@ -4,6 +4,7 @@ import discord
 from Repository.request_staff.ui.embed.logs import LogsEmbed
 
 
+from config.ids import STAFF_ROLE as staff_role
 
 class ClaimTicketButton(ui.Button):
     def __init__(self, owner,ticket_type):
@@ -17,7 +18,7 @@ class ClaimTicketButton(ui.Button):
         self.ticket_type = ticket_type
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(1531463991967092856) 
+        owner_role = interaction.guild.get_role(staff_role) 
 
         if owner_role in interaction.user.roles:
             await interaction.response.send_message("Подтвердите принятие тикета",view=ClaimTicketBtn(self.owner, self.ticket_type))
@@ -56,7 +57,7 @@ class CloseTicketButton(ui.Button):
         self.ticket_type = ticket_type
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(1531463991967092856) 
+        owner_role = interaction.guild.get_role(staff_role) 
         
         if owner_role in interaction.user.roles:
             await interaction.response.send_message("Подтвердите отклонение тикета",view=CloseTicketBtn(self.owner, self.ticket_type))
