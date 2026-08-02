@@ -7,7 +7,6 @@ from Repository.request_server.ui.embed.ls import  TicketLSEmbed
 from Repository.request_server.ui.embed.logs import LogsEmbed
 from Repository.request_server.ui.embed.ticket import TicketEmbed
 
-from config.ids import LOG_CHANNEL as channel_id
 from config.ids import UNVERIFIED_ROLE as old_member_role
 from config.ids import MEMBER_ROLE as member_role
 from config.ids import STAFF_ROLE as staff_role
@@ -162,9 +161,7 @@ class ClaimTicketBtn(ui.View):
         await TicketLSEmbed().send(interaction, self.ticket_id)
 
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
-        guild = interaction.guild
-        channel = guild.get_channel(channel_id)
-        await LogsEmbed.send(interaction, channel, self.ticket_id)
+        await LogsEmbed.send(interaction, self.ticket_id)
 
     @ui.button(label="Нет",row=0, style=discord.ButtonStyle.blurple)
     async def first_button_callback3(self, interaction, button):
@@ -206,16 +203,14 @@ class CloseTicketBtn(ui.View):
     async def first_button_callback(self, interaction, button):
         
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
-        guild = interaction.guild
-        channel = guild.get_channel(channel_id)
         TicketRepository.close_ticket(
                     id=self.ticket_id,
                     closed_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     closed_by=interaction.user.id,
                     status="Отклонён"
                 )
-        await LogsEmbed.send(interaction, channel, self.ticket_id)
-        
+        await LogsEmbed.send(interaction, self.ticket_id)
+
     @ui.button(label="Нет",row=0, style=discord.ButtonStyle.blurple)
     async def first_button_callback3(self, interaction, button):
         await interaction.response.edit_message(

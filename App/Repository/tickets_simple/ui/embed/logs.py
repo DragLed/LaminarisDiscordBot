@@ -4,10 +4,12 @@ from datetime import datetime
 
 from Repository.database.TicketRepository import TicketRepository
 
+from config.ids import LOG_CHANNEL_STAFF_AND_SUPPORT as LOGS
+
 TicketRepository = TicketRepository()
 
 class LogsEmbed():
-    async def send(interaction, channel, ticket_id):
+    async def send(interaction, ticket_id):
 
 
         _, guild_id, channel_id, author_id, ticket_type, status, created_at, closed_at, closed_by   = TicketRepository.get_ticket(ticket_id)
@@ -68,5 +70,6 @@ class LogsEmbed():
 
         layout.add_item(container)
         await interaction.channel.delete()
+        channel = interaction.guild.get_channel(LOGS)
         await channel.send(view=layout)
 

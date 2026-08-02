@@ -7,7 +7,6 @@ from Repository.database.TicketRepository import TicketRepository
 from datetime import datetime
 
 from config.ids import STAFF_ROLE as staff_role
-from config.ids import LOG_CHANNEL as LOGS
 
 
 TicketRepository = TicketRepository()
@@ -50,9 +49,7 @@ class ClaimTicketBtn(ui.View):
                 )
 
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
-        guild = interaction.guild
-        channel = guild.get_channel(LOGS)
-        await LogsEmbed.send(interaction, channel, self.ticket_id)
+        await LogsEmbed.send(interaction, self.ticket_id)
 
     @ui.button(label="Нет",row=0, style=discord.ButtonStyle.blurple)
     async def first_button_callback3(self, interaction, button):
@@ -96,9 +93,8 @@ class CloseTicketBtn(ui.View):
                         )
         
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
-        guild = interaction.guild
-        channel = guild.get_channel(LOGS)
-        await LogsEmbed.send(interaction, channel, self.ticket_id)
+        
+        await LogsEmbed.send(interaction, self.ticket_id)
         
     @ui.button(label="Нет",row=0, style=discord.ButtonStyle.blurple)
     async def first_button_callback3(self, interaction, button):

@@ -10,7 +10,6 @@ from Repository.tickets_simple.ui.embed.applicationStaff import TicketApplicatio
 from config.ids import SUPPORT_CHANNEL as channel_Support_id
 from config.ids import SERVER_CHANNEL as channel_Server_id
 from config.ids import STAFF_CHANNEL as channel_Staff_id
-from config.ids import TICKETS_CATEGORY as tickets_category_id
 
 import os
 from dotenv import load_dotenv
