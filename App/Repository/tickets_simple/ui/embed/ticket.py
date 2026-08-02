@@ -12,7 +12,11 @@ class TicketEmbed():
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.green())
 
-        container.add_item(ui.TextDisplay(f"# Заявка - {interaction.user.global_name}"))
+        ticket_author = TicketRepository.get_author(ticket_id=ticket_id)    
+        user_id = ticket_author[2] 
+        user = interaction.guild.get_member(user_id)
+
+        container.add_item(ui.TextDisplay(f"# Заявка - {user.global_name}"))
         container.add_item(ui.Separator())
 
         container.add_item(ui.TextDisplay("Здравствуйте, ожидайте ответа администрации."))

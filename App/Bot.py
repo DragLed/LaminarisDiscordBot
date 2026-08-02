@@ -1,4 +1,5 @@
 import discord
+
 from discord.ext import commands
 
 
@@ -6,7 +7,10 @@ from Repository.request_server.ui.embed.application import TicketApplicationEmbe
 from Repository.tickets_simple.ui.embed.applicationSupport import TicketApplicationEmbed as Support
 from Repository.tickets_simple.ui.embed.applicationStaff import TicketApplicationEmbed as Staff
 
-from config.ids import MAIN_REQUEST_CHANNEL as channel_id
+from config.ids import SUPPORT_CHANNEL as channel_Support_id
+from config.ids import SERVER_CHANNEL as channel_Server_id
+from config.ids import STAFF_CHANNEL as channel_Staff_id
+from config.ids import TICKETS_CATEGORY as tickets_category_id
 
 import os
 from dotenv import load_dotenv
@@ -21,11 +25,16 @@ bot = commands.Bot(command_prefix=PREFIX, intents=intents)
 
 @bot.event
 async def on_ready():
-    channel = bot.get_channel(channel_id)
-    await Support().send(channel)
-    await Server().send(channel)
-    await Staff().send(channel)
-    # channel_category = bot.get_channel(1531417243748139109).channels
+    channel_Support = bot.get_channel(channel_Support_id)
+    channel_Server = bot.get_channel(channel_Server_id)
+    channel_Staff = bot.get_channel(channel_Staff_id)
+    await channel_Support.purge(limit=5)
+    await Support().send(channel_Support)
+    await channel_Server.purge(limit=5)
+    await Server().send(channel_Server)
+    await channel_Staff.purge(limit=5)
+    await Staff().send(channel_Staff)
+    # channel_category = bot.get_channel(tickets_category_id).channels
     # for channel in channel_category:
     #     await channel.delete()
 bot.run(TOKEN)

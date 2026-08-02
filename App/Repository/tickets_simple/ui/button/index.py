@@ -132,12 +132,17 @@ class TakeToWorkTicketButton(ui.Button):
         
         if owner_role in interaction.user.roles:
 
-            TicketRepository.add_user(
-                self.ticket_id, 
-                interaction.user.id,
-                role="staff",
-                joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            try: 
+                TicketRepository.add_user(
+                    ticket_id=self.ticket_id,
+                    user_id=interaction.user.id,
+                    role="staff",
+                    joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 )
+            except Exception as e:
+                print(f"Error adding user to ticket: {e}")
+                await interaction.response.send_message("Ошибка при добавлении вас в тикет.", ephemeral=True)
+                return
 
 
             await interaction.response.send_message("Тикет в работе", ephemeral=True)

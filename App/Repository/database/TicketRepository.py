@@ -294,6 +294,24 @@ class TicketRepository:
 
         return users
 
+    def get_author(self, ticket_id):
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+
+        cursor.execute(
+            """
+            SELECT *
+            FROM ticket_users
+            WHERE ticket_id = ? AND role = 'author'
+            """,
+            (ticket_id,)
+        )
+
+        users = cursor.fetchone()
+        conn.close()
+
+        return users
+
     def get_answers(self, ticket_id):
         conn = sqlite3.connect("database.db")
         cursor = conn.cursor()

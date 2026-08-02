@@ -72,13 +72,12 @@ class TicketModal(ui.Modal):
                     "Laminaris Bot рабоатает ...", ephemeral=True
                 )
 
-        
-
         number = TicketRepository.count_tickets()
 
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         nameTextChannel =f"Тикет-{"Заявка на сервер"}-{(number + 1):04d}"
+
         channel = await CreateTextChannel(nameTextChannel,interaction)
 
         ticket_id = TicketRepository.add_ticket(
@@ -89,25 +88,14 @@ class TicketModal(ui.Modal):
                     status="Открыт",
                     created_at=created_at
                 )
-
-        answers = {}
         
         for item in self.children:
-            answers[item.custom_id] = item.value
             TicketRepository.add_answers(
                 ticket_id=ticket_id,
                 question_text=item.custom_id,
                 answer=item.value
             )
-
-        await TicketEmbed().send(interaction, channel, number+1, answers, ticket_id)
-
         member = interaction.user
-        await channel.set_permissions(
-            member,
-            view_channel=True,
-            send_messages=True
-        )
 
         TicketRepository.add_user(
             ticket_id=ticket_id,
@@ -115,10 +103,17 @@ class TicketModal(ui.Modal):
             role="author",
             joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         )
+        await TicketEmbed().send(interaction, channel, ticket_id)
         
         await interaction.edit_original_response(
             content=f"Тикет создан! {channel.mention}"
             )   
+        
+        await channel.set_permissions(
+            member,
+            view_channel=True,
+            send_messages=True
+        )
 
 class TicketEditModal(ui.Modal):
     def __init__(self, ticket_id):
@@ -199,19 +194,17 @@ class TicketEditModal(ui.Modal):
                     "Laminaris Bot рабоатает ...", ephemeral=True
                 )
         
-        answers = {}
 
         TicketRepository.delete_all_answers(ticket_id=self.ticket_id)
 
         for item in self.children:
-            answers[item.custom_id] = item.value
             TicketRepository.add_answers(
                             ticket_id=self.ticket_id,
                             question_text=item.custom_id,
                             answer=item.value
                         )
 
-        await TicketEmbed().send(interaction, interaction.channel, self.ticket_id, answers, self.ticket_id)
+        await TicketEmbed().send(interaction, interaction.channel, self.ticket_id)
 
         await interaction.edit_original_response(
             content="Тикет изменён"

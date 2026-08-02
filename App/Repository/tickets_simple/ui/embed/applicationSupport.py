@@ -166,7 +166,7 @@ class StaffApplicationSelect(ui.Select):
                                 )
 
         from Repository.tickets_simple.ui.embed.ticket import TicketEmbed
-        await TicketEmbed().send(interaction, channel, ticket_id)
+        
 
         member = interaction.user
         await channel.set_permissions(
@@ -180,7 +180,7 @@ class StaffApplicationSelect(ui.Select):
                     role="author",
                     joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                     ) 
-        
+        await TicketEmbed().send(interaction, channel, ticket_id)
         await interaction.edit_original_response(
                     content=f"Тикет создан! {channel.mention}"
                     )   

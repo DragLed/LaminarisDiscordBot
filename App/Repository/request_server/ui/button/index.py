@@ -32,25 +32,26 @@ class CreateTicketButton(ui.Button):
         if owner_role in interaction.user.roles:
             await interaction.response.send_modal(TicketModal())
         else:
-            await interaction.response.send_message("Вы уже приняты на сервер)))", ephemeral=True)
+            await interaction.response.send_message("🚫 Вы уже учатник проекта!", ephemeral=True)
 
         
 
 class EditTicketButton(ui.Button):
-    def __init__(self, owner, ticket_id):
+    def __init__(self, ticket_id):
         super().__init__(
             emoji="✏️",
             label="Изменить",
             style=discord.ButtonStyle.secondary,
             custom_id="editTicket"
         )
-        self.owner = owner
         self.ticket_id = ticket_id
-
-    async def callback(self, interaction: discord.Interaction):
         
 
-        if interaction.user == self.owner:
+    async def callback(self, interaction: discord.Interaction):
+        ticket_author = TicketRepository.get_author(ticket_id=self.ticket_id)
+        user = interaction.guild.get_member(ticket_author[2])
+
+        if interaction.user == user:
             await interaction.response.send_modal(TicketEditModal(self.ticket_id))
         else:
             await interaction.response.send_message("Недостаточно прав", ephemeral=True)
@@ -80,12 +81,17 @@ class TakeToWorkTicketButton(ui.Button):
         
         if owner_role in interaction.user.roles:
 
-            TicketRepository.add_user(
-                self.ticket_id, 
-                interaction.user.id,
-                role="staff",
-                joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            try: 
+                TicketRepository.add_user(
+                    ticket_id=self.ticket_id,
+                    user_id=interaction.user.id,
+                    role="staff",
+                    joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 )
+            except Exception as e:
+                print(f"Error adding user to ticket: {e}")
+                await interaction.response.send_message("Ошибка при добавлении вас в тикет.", ephemeral=True)
+                return
 
             respone = TicketRepository.get_answers(
                 self.ticket_id
@@ -98,7 +104,7 @@ class TakeToWorkTicketButton(ui.Button):
 
             await interaction.response.send_message("Тикет в работе", ephemeral=True)
             await interaction.message.delete()
-            await TicketEmbed().send(interaction, interaction.channel, self.ticket_id, answers, self.ticket_id)
+            await TicketEmbed().send(interaction, interaction.channel, self.ticket_id)
 
         else:
             await interaction.response.send_message("Недостаточно прав", ephemeral=True)
@@ -153,7 +159,7 @@ class ClaimTicketBtn(ui.View):
         await member.remove_roles(old_role)
         await member.add_roles(new_role)
 
-        await TicketLSEmbed().send(interaction)
+        await TicketLSEmbed().send(interaction, self.ticket_id)
 
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
         guild = interaction.guild

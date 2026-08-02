@@ -1,15 +1,21 @@
 from discord import ui
 import discord
 
+from Repository.database.TicketRepository import TicketRepository
 
+TicketRepository = TicketRepository()
 
 class TicketLSEmbed():
     @staticmethod
-    async def send(interaction):
+    async def send(interaction, ticket_id):
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.green())
 
-        container.add_item(ui.TextDisplay(f"# {interaction.user.mention} Поздравляем! Ваша заявка была принята."))
+        ticket_author = TicketRepository.get_author(ticket_id=ticket_id)
+        user_id = ticket_author[2]
+        user = interaction.guild.get_member(user_id)
+
+        container.add_item(ui.TextDisplay(f"# {user.mention} Поздравляем! Ваша заявка была принята."))
         container.add_item(ui.TextDisplay(
             "Для конформтной игры на сервере, пожалуйста, ознакомьтесь с https://discord.com/channels/1486895739580846092/1486895740595732483 если "
             "у вас возникнут вопросы, не стесняйтесь обращаться в https://discord.com/channels/1486895739580846092/1486895740595732486."
@@ -28,4 +34,4 @@ class TicketLSEmbed():
 
         layout.add_item(container)
         
-        await interaction.user.send(view=layout)
+        await user.send(view=layout)
