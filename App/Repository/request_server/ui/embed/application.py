@@ -9,7 +9,7 @@ class TicketApplicationEmbed():
         container = ui.Container(accent_color=discord.Colour.green())
 
         img = ui.MediaGallery()
-        img.add_item(media="https://media.discordapp.net/attachments/1523846284392271984/1531389632011309157/937e44e9970b1dd3.png?ex=6a69093c&is=6a67b7bc&hm=806f9c8091c589a37a74ae2557f066c8f0766559b3238db9dbc558b3df7fa277&=&format=webp&quality=lossless")
+        img.add_item(media="https://i.postimg.cc/yYdFMXDw/banner-zaavkau.png")
 
         container.add_item(img)
 

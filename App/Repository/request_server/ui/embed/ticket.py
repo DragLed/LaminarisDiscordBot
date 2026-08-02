@@ -32,7 +32,7 @@ class TicketEmbed():
             answers[item[2]] = item[3]
 
         img = ui.MediaGallery()
-        img.add_item(media="https://media.discordapp.net/attachments/1523846284392271984/1531693504189829140/32bdcd07709d6f10.png?ex=6a6cc73c&is=6a6b75bc&hm=070d7a3134cf186a855ba472770f16eb94853bad12690cbf7fe16f59b9876a5a&=&format=webp&quality=lossless&width=2048&height=683")
+        img.add_item(media="https://i.postimg.cc/yYdFMXDw/banner-zaavkau.png")
         
         container.add_item(img)
 

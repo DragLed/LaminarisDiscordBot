@@ -176,24 +176,26 @@ class TicketRepository:
 
 
     def add_user(self, ticket_id, user_id, role, joined_at):
-        conn = sqlite3.connect("database.db")
-        # Включаем поддержку внешних ключей
-        conn.execute("PRAGMA foreign_keys = ON")
-        cursor = conn.cursor()
+        with sqlite3.connect("database.db") as conn:
+            # Включаем поддержку внешних ключей
+            conn.execute("PRAGMA foreign_keys = ON")
+            cursor = conn.cursor()
 
-        cursor.execute(
-            "INSERT INTO ticket_users (ticket_id, user_id, role, joined_at) VALUES (?, ?, ?, ?)",
-            (
-                ticket_id,
-                user_id,
-                role,
-                joined_at,
+            cursor.execute(
+                """
+                INSERT INTO ticket_users (ticket_id, user_id, role, joined_at)
+                VALUES (?, ?, ?, ?)
+                """,
+                (
+                    ticket_id,
+                    user_id,
+                    role,
+                    joined_at,
+                ),
             )
-        )
-        conn.commit()
-        conn.close()
 
-        return cursor.lastrowid
+            conn.commit()
+            return cursor.lastrowid
 
     def check_staff_in_ticket(self, ticket_id):
         conn = sqlite3.connect("database.db")
