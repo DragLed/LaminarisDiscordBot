@@ -41,7 +41,7 @@ class CreateTicketButton(ui.Button):
         if owner_role in interaction.user.roles:
             await interaction.response.send_modal(TicketModal())
         else:
-            await interaction.response.send_message("🚫 Вы ещё не учатник проекта!", ephemeral=True)
+            await interaction.response.send_message("🚫 Вы ещё не участник проекта!", ephemeral=True)
 
         
 

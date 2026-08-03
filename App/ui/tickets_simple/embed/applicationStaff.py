@@ -48,7 +48,7 @@ class TicketApplicationEmbed:
         container.add_item(ui.TextDisplay(
             "## 📨 После отправки\n\n"
 
-            "> 🔎 Заявка автоматически попадёт администрации.\n"
+            "> 🔎 Заявка автоматически попадёт к администрации.\n"
             "> 📑 Каждая анкета рассматривается индивидуально.\n"
             "> ⏳ Обычно проверка занимает **от нескольких часов до нескольких дней**.\n"
             "> 💬 При положительном решении мы обязательно свяжемся с вами."
@@ -118,9 +118,7 @@ class StaffApplicationSelect(ui.Select):
     async def callback(self, interaction: discord.Interaction):
         value = self.values[0]
 
-        await interaction.response.send_message(
-                            "Laminaris Bot рабоатает ...", ephemeral=True
-                        )
+        await interaction.response.defer(thinking=True, ephemeral=True)
 
         number = TicketRepository.count_tickets()
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -135,7 +133,7 @@ class StaffApplicationSelect(ui.Select):
         elif value == "tech_specialist":
             ticket_type ="Заявка на Тех Специалиста"
         else:
-            await interaction.response.send_message(
+            await interaction.followup.send(
                 "Неизвестный тип заявки.",
                 ephemeral=True
             )
