@@ -62,6 +62,15 @@ class TicketRepository:
                     )
                 """)
 
+                # Сообщения в каналах (applications)
+                cursor.execute("""
+                    CREATE TABLE panel_messages (
+                        panel_name TEXT PRIMARY KEY,
+                        channel_id INTEGER NOT NULL,
+                        message_id INTEGER NOT NULL
+                    )
+                """)
+
                 conn.commit()
         except Exception as e:
             print(f"Error in create_table: {e}")
@@ -387,3 +396,47 @@ class TicketRepository:
         except Exception as e:
             print(f"Error in get_answers: {e}")
             raise
+
+
+    def get_panel_message_id(self, panel_name):
+            try:
+                with closing(sqlite3.connect("database.db")) as conn:
+                    cursor = conn.cursor()
+    
+                    cursor.execute(
+                        """
+                        SELECT *
+                        FROM panel_messages
+                        WHERE panel_name = ?
+                        """,
+                        (panel_name,)
+                    )
+    
+                    response = cursor.fetchone()
+    
+                    return response
+            except Exception as e:
+                print(f"Error in get_panel_message_id: {e}")
+                raise
+    
+    def add_panel_message_id(self, panel_name, channel_id, message_id):
+            try:
+                with closing(sqlite3.connect("database.db")) as conn:
+                    # Включаем поддержку внешних ключей
+                    conn.execute("PRAGMA foreign_keys = ON")
+                    cursor = conn.cursor()
+    
+                    cursor.execute(
+                        "INSERT INTO panel_messages (panel_name, channel_id, message_id) VALUES (?, ?, ?)",
+                        (
+                            panel_name,
+                            channel_id,
+                            message_id
+                        )
+                    )
+                    conn.commit()
+    
+                    return cursor.lastrowid
+            except Exception as e:
+                print(f"Error in add_panel_message_id: {e}")
+                raise
