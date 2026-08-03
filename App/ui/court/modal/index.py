@@ -54,9 +54,7 @@ class TicketModal(ui.Modal):
 
     async def on_submit(self, interaction: discord.Interaction):
 
-        await interaction.response.send_message(
-                    "Laminaris Bot рабоатает ...", ephemeral=True
-                )
+        await interaction.response.defer(thinking=True, ephemeral=True)
 
         number = TicketsRepository.count_tickets()
 
@@ -158,9 +156,7 @@ class TicketEditModal(ui.Modal):
 
         await interaction.message.delete()
 
-        await interaction.response.send_message(
-                    "Laminaris Bot рабоатает ...", ephemeral=True
-                )
+        await interaction.response.defer(thinking=True, ephemeral=True)
         
 
         TicketAnswersRepository.delete_all_answers(ticket_id=self.ticket_id)
