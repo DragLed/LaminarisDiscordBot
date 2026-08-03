@@ -75,8 +75,8 @@ class TicketModal(ui.Modal):
         number = TicketRepository.count_tickets()
 
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-        nameTextChannel =f"Тикет-{"Заявка на сервер"}-{(number + 1):04d}"
+        ticket_type = "Заявка на сервер"
+        nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
 
         channel = await CreateTextChannel(nameTextChannel,interaction)
 
@@ -84,7 +84,7 @@ class TicketModal(ui.Modal):
                     guild_id = interaction.guild.id,
                     channel_id=channel.id,
                     author_id=interaction.user.id,
-                    ticket_type="Заявка на сервер",
+                    ticket_type=ticket_type,
                     status="Открыт",
                     created_at=created_at
                 )

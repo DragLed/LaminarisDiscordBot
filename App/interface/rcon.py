@@ -15,4 +15,4 @@ mc = MCRcon(host, password, port)
 def sendCommandRcon(command: str):
     mc.connect()
     print(mc.command(command))
-    mc.disconnect
+    mc.disconnect()

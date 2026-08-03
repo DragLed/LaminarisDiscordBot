@@ -12,12 +12,12 @@ class TicketApplicationEmbed:
     async def send(channel):
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(
-            accent_color=discord.Colour.green()
+            accent_color=discord.Colour.brand_green()
         )
 
         img = ui.MediaGallery()
         img.add_item(
-            media="https://media.discordapp.net/attachments/1523846284392271984/1532554512974217237/ChatGPT_Image_31_._2026_._04_04_15.png?ex=6a6d461d&is=6a6bf49d&hm=270d2fa8463e8e956e02d230fa3644498812e1b4302e6782683c69fe411dda8d&=&format=webp&quality=lossless"
+            media="https://i.postimg.cc/50yChf0S/banner-personal.png"
         )
 
         container.add_item(img)

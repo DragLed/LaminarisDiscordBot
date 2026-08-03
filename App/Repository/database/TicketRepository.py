@@ -192,27 +192,26 @@ class TicketRepository:
             raise
 
     def add_user(self, ticket_id, user_id, role, joined_at):
-        try:
-            with closing(sqlite3.connect("database.db")) as conn:
-                # Включаем поддержку внешних ключей
-                conn.execute("PRAGMA foreign_keys = ON")
-                cursor = conn.cursor()
+        with sqlite3.connect("database.db") as conn:
+            # Включаем поддержку внешних ключей
+            conn.execute("PRAGMA foreign_keys = ON")
+            cursor = conn.cursor()
 
-                cursor.execute(
-                    "INSERT INTO ticket_users (ticket_id, user_id, role, joined_at) VALUES (?, ?, ?, ?)",
-                    (
-                        ticket_id,
-                        user_id,
-                        role,
-                        joined_at,
-                    )
-                )
-                conn.commit()
+            cursor.execute(
+                """
+                INSERT INTO ticket_users (ticket_id, user_id, role, joined_at)
+                VALUES (?, ?, ?, ?)
+                """,
+                (
+                    ticket_id,
+                    user_id,
+                    role,
+                    joined_at,
+                ),
+            )
 
-                return cursor.lastrowid
-        except Exception as e:
-            print(f"Error in add_user: {e}")
-            raise
+            conn.commit()
+            return cursor.lastrowid
 
     def check_staff_in_ticket(self, ticket_id):
         try:
@@ -346,6 +345,40 @@ class TicketRepository:
         except Exception as e:
             print(f"Error in get_author: {e}")
             raise
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+
+        cursor.execute(
+            """
+            SELECT *
+            FROM ticket_users
+            WHERE ticket_id = ? AND role = 'author'
+            """,
+            (ticket_id,)
+        )
+
+        user = cursor.fetchone()
+        conn.close()
+
+        return user
+
+    def get_conflict_users(self, ticket_id):
+            conn = sqlite3.connect("database.db")
+            cursor = conn.cursor()
+    
+            cursor.execute(
+                """
+                SELECT *
+                FROM ticket_users
+                WHERE ticket_id = ? AND role = 'conflict'
+                """,
+                (ticket_id,)
+            )
+    
+            users = cursor.fetchall()
+            conn.close()
+    
+            return users
 
     def get_answers(self, ticket_id):
         try:

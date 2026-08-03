@@ -9,7 +9,7 @@ class TicketLSEmbed():
     @staticmethod
     async def send(interaction, ticket_id):
         layout = ui.LayoutView(timeout=None)
-        container = ui.Container(accent_color=discord.Colour.green())
+        container = ui.Container(accent_color=discord.Colour.dark_green())
 
         ticket_author = TicketRepository.get_author(ticket_id=ticket_id)
         user_id = ticket_author[2]
@@ -28,7 +28,7 @@ class TicketLSEmbed():
         container.add_item(ui.TextDisplay("-# Java edition"))
 
         img = ui.MediaGallery()
-        img.add_item(media="https://media.discordapp.net/attachments/1531480602384273420/1531642208560742500/ChatGPT_Image_28_._2026_._15_39_06.png?ex=6a69f477&is=6a68a2f7&hm=1b55940a88431fb741ffd02a0f5f691655bd132ad5273c47557f636693c9906e&=&format=webp&quality=lossless&width=1872&height=657")
+        img.add_item(media="https://i.postimg.cc/X7CvBpmp/banner-prinat.png")
         
         container.add_item(img)
 
