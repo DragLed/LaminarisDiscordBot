@@ -1,12 +1,16 @@
 import discord
 from discord import ui
-from Repository.database.TicketRepository import TicketRepository
+from Repository.database.ticketsRepository import TicketsRepository
+from Repository.database.ticket_answersRepository import TicketAnswersRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 from interface.createTextChannel import CreateTextChannel
 from datetime import datetime
 
-from Repository.court.ui.embed.ticket import TicketEmbed
+from ui.court.embed.ticket import TicketEmbed
 
-TicketRepository = TicketRepository()
+TicketsRepository = TicketsRepository()
+TicketAnswersRepository = TicketAnswersRepository()
+TicketUsersRepository = TicketUsersRepository()
 
 
 class TicketModal(ui.Modal):
@@ -54,7 +58,7 @@ class TicketModal(ui.Modal):
                     "Laminaris Bot рабоатает ...", ephemeral=True
                 )
 
-        number = TicketRepository.count_tickets()
+        number = TicketsRepository.count_tickets()
 
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         ticket_type = "суд"
@@ -62,7 +66,7 @@ class TicketModal(ui.Modal):
 
         channel = await CreateTextChannel(nameTextChannel,interaction)
 
-        ticket_id = TicketRepository.add_ticket(
+        ticket_id = TicketsRepository.add_ticket(
                     guild_id = interaction.guild.id,
                     channel_id=channel.id,
                     author_id=interaction.user.id,
@@ -72,14 +76,14 @@ class TicketModal(ui.Modal):
                 )
         
         for item in self.children:
-            TicketRepository.add_answers(
+            TicketAnswersRepository.add_answers(
                 ticket_id=ticket_id,
                 question_text=item.custom_id,
                 answer=item.value
             )
         member = interaction.user
 
-        TicketRepository.add_user(
+        TicketUsersRepository.add_user(
             ticket_id=ticket_id,
             user_id=member.id,
             role="author",
@@ -128,7 +132,7 @@ class TicketEditModal(ui.Modal):
 
         for i in range(1, len_question + 1):
             question = self.question[str(i)]
-            question["default"] = TicketRepository.get_answer(
+            question["default"] = TicketAnswersRepository.get_answer(
                 ticket_id=self.ticket_id,
                 question_text=question["id"]
                 )
@@ -159,10 +163,10 @@ class TicketEditModal(ui.Modal):
                 )
         
 
-        TicketRepository.delete_all_answers(ticket_id=self.ticket_id)
+        TicketAnswersRepository.delete_all_answers(ticket_id=self.ticket_id)
 
         for item in self.children:
-            TicketRepository.add_answers(
+            TicketAnswersRepository.add_answers(
                             ticket_id=self.ticket_id,
                             question_text=item.custom_id,
                             answer=item.value

@@ -1,26 +1,31 @@
-from interface.rcon import sendCommandRcon
+from interface.rcon import send_command_rcon
 from discord import ui
 import discord
 from datetime import datetime
 
-from Repository.request_server.ui.embed.ls import  TicketLSEmbed
-from Repository.request_server.ui.embed.logs import LogsEmbed
-from Repository.request_server.ui.embed.ticket import TicketEmbed
+from ui.request_server.embed.ls import  TicketLSEmbed
+from ui.request_server.embed.logs import LogsEmbed
+from ui.request_server.embed.ticket import TicketEmbed
 
 import os
 from dotenv import load_dotenv
 
-from Repository.database.TicketRepository import TicketRepository
+from Repository.database.ticketsRepository import TicketsRepository
+from Repository.database.ticket_answersRepository import TicketAnswersRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 
-from Repository.request_server.ui.modal.index import TicketModal, TicketEditModal
+from ui.request_server.modal.index import TicketModal, TicketEditModal
 
 load_dotenv()
 
-old_member_role = os.getenv("UNVERIFIED_ROLE")
-member_role = os.getenv("MEMBER_ROLE")
-staff_role = os.getenv("STAFF_ROLE")
+old_member_role = int(os.getenv("UNVERIFIED_ROLE"))
+member_role = int(os.getenv("MEMBER_ROLE"))
+staff_role = int(os.getenv("STAFF_ROLE"))
 
-TicketRepository = TicketRepository()
+TicketsRepository = TicketsRepository()
+TicketAnswersRepository = TicketAnswersRepository()
+TicketUsersRepository = TicketUsersRepository()
+
 class CreateTicketButton(ui.Button):
     def __init__(self):
         super().__init__(
@@ -52,7 +57,7 @@ class EditTicketButton(ui.Button):
         
 
     async def callback(self, interaction: discord.Interaction):
-        ticket_author = TicketRepository.get_author(ticket_id=self.ticket_id)
+        ticket_author = TicketUsersRepository.get_author(ticket_id=self.ticket_id)
         user = interaction.guild.get_member(ticket_author[2])
 
         if interaction.user == user:
@@ -85,14 +90,14 @@ class TakeToWorkTicketButton(ui.Button):
         
         if owner_role in interaction.user.roles:
 
-            TicketRepository.add_user(
+            TicketUsersRepository.add_user(
                     ticket_id=self.ticket_id,
                     user_id=interaction.user.id,
                     role="staff",
                     joined_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
                 )
 
-            respone = TicketRepository.get_answers(
+            respone = TicketAnswersRepository.get_answers(
                 self.ticket_id
             )
 
@@ -146,9 +151,9 @@ class ClaimTicketBtn(ui.View):
         old_role = interaction.guild.get_role(old_member_role)
         new_role = interaction.guild.get_role(member_role) 
 
-        sendCommandRcon(f"whitelist add {self.nickname}") 
+        send_command_rcon(f"whitelist add {self.nickname}") 
 
-        TicketRepository.close_ticket(
+        TicketsRepository.close_ticket(
             id=self.ticket_id,
             closed_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             closed_by=interaction.user.id,
@@ -203,7 +208,7 @@ class CloseTicketBtn(ui.View):
     async def first_button_callback(self, interaction, button):
         
         print(f"Ticket deleted: {interaction.channel.name} (ID: {interaction.channel.id})")
-        TicketRepository.close_ticket(
+        TicketsRepository.close_ticket(
                     id=self.ticket_id,
                     closed_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     closed_by=interaction.user.id,

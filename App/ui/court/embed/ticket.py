@@ -1,17 +1,20 @@
 from discord import ui
 import discord
 
-from Repository.database.TicketRepository import TicketRepository
+from Repository.database.ticketsRepository import TicketsRepository
+from Repository.database.ticket_answersRepository import TicketAnswersRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
-staff_role = os.getenv("STAFF_ROLE")
+staff_role = int(os.getenv("STAFF_ROLE"))
 
-TicketRepository = TicketRepository()
-
+TicketsRepository = TicketsRepository()
+TicketAnswersRepository = TicketAnswersRepository()
+TicketUsersRepository = TicketUsersRepository()
 
 
 class TicketEmbed():
@@ -22,13 +25,13 @@ class TicketEmbed():
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.brand_green())
 
-        response = TicketRepository.get_answers(ticket_id)
+        response = TicketAnswersRepository.get_answers(ticket_id)
         owner_role = interaction.guild.get_role(staff_role)
 
         if owner_role:
             container.add_item(ui.TextDisplay(owner_role.mention))
 
-        ticket_author = TicketRepository.get_author(ticket_id=ticket_id)
+        ticket_author = TicketUsersRepository.get_author(ticket_id=ticket_id)
 
         user_id = ticket_author[2]
         user = interaction.guild.get_member(user_id)
@@ -64,7 +67,7 @@ class TicketEmbed():
         )
 
         container.add_item(ui.Separator())
-        # conflict_users = TicketRepository.get_conflict_users(ticket_id=ticket_id)
+        # conflict_users = TicketUsersRepository.get_conflict_users(ticket_id=ticket_id)
 
         # if conflict_users:
         #     if len(conflict_users) > 1:
@@ -103,9 +106,9 @@ class TicketEmbed():
             container.add_item(ui.Separator())
 
         # Кто рассматривает дело
-        staff = TicketRepository.check_staff_in_ticket(ticket_id=ticket_id)
+        staff = TicketUsersRepository.check_staff_in_ticket(ticket_id=ticket_id)
 
-        from Repository.court.ui.button.index import (
+        from ui.court.button.index import (
                     EditTicketButton,
                     ClaimTicketButton,
                     CloseTicketButton,
@@ -191,7 +194,7 @@ class TicketEmbed():
 
 #     async def callback(self, interaction: discord.Interaction):
 #         for member in self.values:
-#             TicketRepository.add_user(
+#             TicketUsersRepository.add_user(
 #                 ticket_id=self.ticket_id,
 #                 user_id=member.id,
 #                 role="conflict",

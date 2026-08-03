@@ -3,16 +3,11 @@ import discord
 from discord.ext import commands
 
 
-from Repository.request_server.ui.embed.application import TicketApplicationEmbed as Server
-from Repository.tickets_simple.ui.embed.applicationSupport import TicketApplicationEmbed as Support
-from Repository.tickets_simple.ui.embed.applicationStaff import TicketApplicationEmbed as Staff
-from Repository.court.ui.embed.application import TicketApplicationEmbed as Court
+from ui.request_server.embed.application import TicketApplicationEmbed as Server
+from ui.tickets_simple.embed.applicationSupport import TicketApplicationEmbed as Support
+from ui.tickets_simple.embed.applicationStaff import TicketApplicationEmbed as Staff
+from ui.court.embed.application import TicketApplicationEmbed as Court
 
-from config.ids import SUPPORT_CHANNEL as channel_Support_id
-from config.ids import SERVER_CHANNEL as channel_Server_id
-from config.ids import STAFF_CHANNEL as channel_Staff_id
-from config.ids import COURT_CHANNEL as channel_Court_id
-from config.ids import LOG_CHANNEL_SERVER as log
 
 import os
 from dotenv import load_dotenv
@@ -22,6 +17,13 @@ load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
 PREFIX = '/'
 intents = discord.Intents.all()
+
+load_dotenv()
+
+channel_Support_id = int(os.getenv("SUPPORT_CHANNEL"))
+channel_Server_id = int(os.getenv("SERVER_CHANNEL"))
+channel_Staff_id = int(os.getenv("STAFF_CHANNEL"))
+channel_Court_id = int(os.getenv("COURT_CHANNEL"))
 
 bot = commands.Bot(command_prefix=PREFIX, intents=intents)
 

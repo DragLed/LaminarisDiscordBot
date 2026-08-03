@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-staff_role = os.getenv("STAFF_ROLE")
+staff_role = int(os.getenv("STAFF_ROLE"))
 
 
 
@@ -40,9 +40,8 @@ async def CreateTextChannel(name: str, interaction: discord.Interaction):
         )
     except Exception as e:
         print(e)
-        await interaction.response.send_message(
-            "Произошла ошибка при создании канала. Пожалуйста, попробуйте снова.",
-            ephemeral=True,
+        await interaction.edit_original_response(
+            "Произошла ошибка при создании канала. Пожалуйста, попробуйте снова."
         )
         return None
 

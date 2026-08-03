@@ -13,7 +13,7 @@ class TicketApplicationEmbed():
 
         container.add_item(img)
 
-        from Repository.request_server.ui.button.index import CreateTicketButton
+        from ui.request_server.button.index import CreateTicketButton
 
         section1 = ui.Section(
             accessory=CreateTicketButton()

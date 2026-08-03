@@ -15,7 +15,7 @@ class TicketApplicationEmbed():
         container.add_item(ui.Separator())
         
 
-        from Repository.court.ui.button.index import CreateTicketButton
+        from ui.court.button.index import CreateTicketButton
 
         section1 = ui.Section(
             accessory=CreateTicketButton()

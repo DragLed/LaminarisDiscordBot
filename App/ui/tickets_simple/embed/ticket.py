@@ -1,16 +1,17 @@
 from discord import ui
 import discord
 
-from Repository.database.TicketRepository import TicketRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 
 import os
 from dotenv import load_dotenv
 
-TicketRepository = TicketRepository()
+
+TicketUsersRepository = TicketUsersRepository()
 
 load_dotenv()
 
-staff_role = os.getenv("STAFF_ROLE")
+staff_role = int(os.getenv("STAFF_ROLE"))
 
 
 class TicketEmbed():
@@ -27,10 +28,10 @@ class TicketEmbed():
 
         container.add_item(ui.Separator())
 
-        from Repository.tickets_simple.ui.button.index import ClaimTicketButton, CloseTicketButton, TakeToWorkTicketButton, TakeToWorkTicketButtonDisable
+        from ui.tickets_simple.button.index import ClaimTicketButton, CloseTicketButton, TakeToWorkTicketButton, TakeToWorkTicketButtonDisable
         
         row = ui.ActionRow()
-        staff = TicketRepository.check_staff_in_ticket(ticket_id=ticket_id)  
+        staff = TicketUsersRepository.check_staff_in_ticket(ticket_id=ticket_id)  
 
 
         if not staff:

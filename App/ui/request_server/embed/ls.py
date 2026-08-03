@@ -1,9 +1,9 @@
 from discord import ui
 import discord
 
-from Repository.database.TicketRepository import TicketRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 
-TicketRepository = TicketRepository()
+TicketUsersRepository = TicketUsersRepository()
 
 class TicketLSEmbed():
     @staticmethod
@@ -11,7 +11,7 @@ class TicketLSEmbed():
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.dark_green())
 
-        ticket_author = TicketRepository.get_author(ticket_id=ticket_id)
+        ticket_author = TicketUsersRepository.get_author(ticket_id=ticket_id)
         user_id = ticket_author[2]
         user = interaction.guild.get_member(user_id)
 

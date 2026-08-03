@@ -1,18 +1,19 @@
 from discord import ui
 import discord
 
-from Repository.database.TicketRepository import TicketRepository
-
-from config.ids import STAFF_ROLE as staff_role
-
+from Repository.database.ticketsRepository import TicketsRepository
+from Repository.database.ticket_answersRepository import TicketAnswersRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 import os
 from dotenv import load_dotenv
 
-TicketRepository = TicketRepository()
+TicketsRepository = TicketsRepository()
+TicketAnswersRepository = TicketAnswersRepository()
+TicketUsersRepository = TicketUsersRepository()
 
 load_dotenv()
 
-staff_role = os.getenv("STAFF_ROLE")
+staff_role = int(os.getenv("STAFF_ROLE"))
 class TicketEmbed():
 
     
@@ -20,12 +21,12 @@ class TicketEmbed():
     async def send(interaction, channel, ticket_id):
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.brand_green())
-        respone = TicketRepository.get_answers(
+        respone = TicketAnswersRepository.get_answers(
             ticket_id
         )
         owner_role = interaction.guild.get_role(staff_role) 
         container.add_item(ui.TextDisplay(owner_role.mention))
-        ticket_author = TicketRepository.get_author(ticket_id=ticket_id)
+        ticket_author = TicketUsersRepository.get_author(ticket_id=ticket_id)
         
         user_id = ticket_author[2] 
         user = interaction.guild.get_member(user_id)
@@ -56,10 +57,10 @@ class TicketEmbed():
             container.add_item(ui.TextDisplay(f"** {answer} **"))
             container.add_item(ui.TextDisplay(answers[answer]))
             container.add_item(ui.Separator())
-        from Repository.request_server.ui.button.index import EditTicketButton, ClaimTicketButton, CloseTicketButton, TakeToWorkTicketButton, TakeToWorkTicketButtonDisable
+        from ui.request_server.button.index import EditTicketButton, ClaimTicketButton, CloseTicketButton, TakeToWorkTicketButton, TakeToWorkTicketButtonDisable
 
         
-        staff = TicketRepository.check_staff_in_ticket(ticket_id=ticket_id)  
+        staff = TicketUsersRepository.check_staff_in_ticket(ticket_id=ticket_id)  
         
         
         row = ui.ActionRow(EditTicketButton(ticket_id))

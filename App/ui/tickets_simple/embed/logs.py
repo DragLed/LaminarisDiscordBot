@@ -2,22 +2,28 @@ import discord
 from discord import ui
 from datetime import datetime
 
-from Repository.database.TicketRepository import TicketRepository
+from Repository.database.ticketsRepository import TicketsRepository
+from Repository.database.ticket_answersRepository import TicketAnswersRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 
 import os
 from dotenv import load_dotenv
 
-TicketRepository = TicketRepository()
-
 load_dotenv()
 
-LOGS = os.getenv("LOG_CHANNEL_SERVER")
+LOGS = int(os.getenv("LOG_CHANNEL_STAFF_AND_SUPPORT"))
+
+TicketsRepository = TicketsRepository()
+TicketAnswersRepository = TicketAnswersRepository()
+TicketUsersRepository = TicketUsersRepository()
+
 class LogsEmbed():
     async def send(interaction, ticket_id):
 
-        _, guild_id, channel_id, author_id, ticket_type, status, created_at, closed_at, closed_by   = TicketRepository.get_ticket(ticket_id)
-        answers = TicketRepository.get_answers(ticket_id)
-        staff_member_id = TicketRepository.check_staff_in_ticket(ticket_id)
+
+        _, guild_id, channel_id, author_id, ticket_type, status, created_at, closed_at, closed_by   = TicketsRepository.get_ticket(ticket_id)
+        answers = TicketAnswersRepository.get_answers(ticket_id)
+        staff_member_id = TicketUsersRepository.check_staff_in_ticket(ticket_id)
 
         layout = ui.LayoutView(timeout=None)
 
@@ -49,13 +55,13 @@ class LogsEmbed():
             f"**Дата закрытия:** <t:{int(closed_timestamp)}:F>\n"
             f"**ID тикета:** `{ticket_id}`"
         ))
-        container.add_item(ui.Separator())
         staff_member = interaction.guild.get_member(staff_member_id)
         container.add_item(ui.TextDisplay(
             f"### 👮 Ответственный\n"
-            f"{staff_member.mention}\n"
-            f""
+            f"{staff_member.mention}"
         ))
+
+        
 
         if answers:
             container.add_item(ui.Separator())
@@ -68,7 +74,8 @@ class LogsEmbed():
                         f">>> {answer}"
                     )
                 )
-                container.add_item(ui.Separator())
+
+        
 
         layout.add_item(container)
         await interaction.channel.delete()

@@ -1,19 +1,23 @@
 from discord import ui
 import discord
 
-from Repository.tickets_simple.ui.embed.logs import LogsEmbed
-from Repository.tickets_simple.ui.embed.ticket import TicketEmbed
-from Repository.database.TicketRepository import TicketRepository
+from ui.tickets_simple.embed.logs import LogsEmbed
+from ui.tickets_simple.embed.ticket import TicketEmbed
+from Repository.database.ticketsRepository import TicketsRepository
+from Repository.database.ticket_answersRepository import TicketAnswersRepository
+from Repository.database.ticket_usersRepository import TicketUsersRepository
 from datetime import datetime
 
 import os
 from dotenv import load_dotenv
 
-TicketRepository = TicketRepository()
+TicketsRepository = TicketsRepository()
+TicketAnswersRepository = TicketAnswersRepository()
+TicketUsersRepository = TicketUsersRepository()
 
 load_dotenv()
 
-staff_role = os.getenv("STAFF_ROLE")
+staff_role = int(os.getenv("STAFF_ROLE"))
 
 class ClaimTicketButton(ui.Button):
     def __init__(self, ticket_id):
@@ -44,7 +48,7 @@ class ClaimTicketBtn(ui.View):
     @ui.button(label="Принять тикет",row=0, style=discord.ButtonStyle.green)
     async def first_button_callback(self, interaction, button):
 
-        TicketRepository.close_ticket(
+        TicketsRepository.close_ticket(
                     id=self.ticket_id,
                     closed_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     closed_by=interaction.user.id,
@@ -88,7 +92,7 @@ class CloseTicketBtn(ui.View):
     @ui.button(label="Отклонить тикет",row=0, style=discord.ButtonStyle.green)
     async def first_button_callback(self, interaction, button):
 
-        TicketRepository.close_ticket(
+        TicketsRepository.close_ticket(
                             id=self.ticket_id,
                             closed_at=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                             closed_by=interaction.user.id,
@@ -131,7 +135,7 @@ class TakeToWorkTicketButton(ui.Button):
         
         if owner_role in interaction.user.roles:
 
-            TicketRepository.add_user(
+            TicketUsersRepository.add_user(
                     ticket_id=self.ticket_id,
                     user_id=interaction.user.id,
                     role="staff",

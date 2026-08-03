@@ -165,7 +165,7 @@ class StaffApplicationSelect(ui.Select):
                                     created_at=created_at
                                 )
 
-        from Repository.tickets_simple.ui.embed.ticket import TicketEmbed
+        from ui.tickets_simple.embed.ticket import TicketEmbed
         
 
         member = interaction.user
