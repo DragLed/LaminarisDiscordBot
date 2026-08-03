@@ -345,41 +345,28 @@ class TicketRepository:
         except Exception as e:
             print(f"Error in get_author: {e}")
             raise
-        conn = sqlite3.connect("database.db")
-        cursor = conn.cursor()
-
-        cursor.execute(
-            """
-            SELECT *
-            FROM ticket_users
-            WHERE ticket_id = ? AND role = 'author'
-            """,
-            (ticket_id,)
-        )
-
-        user = cursor.fetchone()
-        conn.close()
-
-        return user
 
     def get_conflict_users(self, ticket_id):
-            conn = sqlite3.connect("database.db")
-            cursor = conn.cursor()
-    
-            cursor.execute(
-                """
-                SELECT *
-                FROM ticket_users
-                WHERE ticket_id = ? AND role = 'conflict'
-                """,
-                (ticket_id,)
-            )
-    
-            users = cursor.fetchall()
-            conn.close()
-    
-            return users
+        try:
+            with closing(sqlite3.connect("database.db")) as conn:
+                cursor = conn.cursor()
 
+                cursor.execute(
+                    """
+                    SELECT *
+                    FROM ticket_users
+                    WHERE ticket_id = ? AND role = 'conflict'
+                    """,
+                    (ticket_id,)
+                )
+
+                users = cursor.fetchone()
+
+                return users
+        except Exception as e:
+            print(f"Error in get_conflict_users: {e}")
+            raise
+        
     def get_answers(self, ticket_id):
         try:
             with closing(sqlite3.connect("database.db")) as conn:
