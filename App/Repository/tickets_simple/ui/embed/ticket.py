@@ -12,11 +12,8 @@ class TicketEmbed():
     @staticmethod
     async def send(interaction, channel, ticket_id):
         layout = ui.LayoutView(timeout=None)
-        container = ui.Container(accent_color=discord.Colour.green())
+        container = ui.Container(accent_color=discord.Colour.brand_green())
 
-        ticket_author = TicketRepository.get_author(ticket_id=ticket_id)    
-        user_id = ticket_author[2] 
-        user = interaction.guild.get_member(user_id)
 
         owner_role = interaction.guild.get_role(staff_role) 
         container.add_item(ui.TextDisplay(owner_role.mention))

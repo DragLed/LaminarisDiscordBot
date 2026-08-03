@@ -12,7 +12,7 @@ class TicketApplicationEmbed:
     async def send(channel):
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(
-            accent_color=discord.Colour.green()
+            accent_color=discord.Colour.brand_green()
         )
 
         img = ui.MediaGallery()

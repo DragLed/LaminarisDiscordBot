@@ -9,7 +9,7 @@ class TicketLSEmbed():
     @staticmethod
     async def send(interaction, ticket_id):
         layout = ui.LayoutView(timeout=None)
-        container = ui.Container(accent_color=discord.Colour.green())
+        container = ui.Container(accent_color=discord.Colour.dark_green())
 
         ticket_author = TicketRepository.get_author(ticket_id=ticket_id)
         user_id = ticket_author[2]

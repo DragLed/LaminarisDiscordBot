@@ -309,10 +309,28 @@ class TicketRepository:
             (ticket_id,)
         )
 
-        users = cursor.fetchone()
+        user = cursor.fetchone()
         conn.close()
 
-        return users
+        return user
+
+    def get_conflict_users(self, ticket_id):
+            conn = sqlite3.connect("database.db")
+            cursor = conn.cursor()
+    
+            cursor.execute(
+                """
+                SELECT *
+                FROM ticket_users
+                WHERE ticket_id = ? AND role = 'conflict'
+                """,
+                (ticket_id,)
+            )
+    
+            users = cursor.fetchall()
+            conn.close()
+    
+            return users
 
     def get_answers(self, ticket_id):
         conn = sqlite3.connect("database.db")

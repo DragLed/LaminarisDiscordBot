@@ -16,7 +16,7 @@ class TicketEmbed():
     @staticmethod
     async def send(interaction, channel, ticket_id):
         layout = ui.LayoutView(timeout=None)
-        container = ui.Container(accent_color=discord.Colour.green())
+        container = ui.Container(accent_color=discord.Colour.brand_green())
         respone = TicketRepository.get_answers(
             ticket_id
         )
