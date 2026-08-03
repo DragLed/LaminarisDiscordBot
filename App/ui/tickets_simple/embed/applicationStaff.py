@@ -9,7 +9,7 @@ TicketRepository = TicketRepository()
 
 class TicketApplicationEmbed:
     @staticmethod
-    async def send(channel):
+    async def build():
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(
             accent_color=discord.Colour.brand_green()
@@ -69,11 +69,15 @@ class TicketApplicationEmbed:
         ))
 
         layout.add_item(container)
-
-        await channel.send(view=layout)
+        
+        return layout, StaffApplicationView()
+        
+    @staticmethod
+    async def send(channel):
+        layout = (await TicketApplicationEmbed.build())[0]
+        message = await channel.send(view=layout)
         await channel.send(view=StaffApplicationView())
-
-
+        return message
 class StaffApplicationSelect(ui.Select):
     def __init__(self):
         options = [
@@ -130,6 +134,12 @@ class StaffApplicationSelect(ui.Select):
             ticket_type ="Заявка на Хелпера"
         elif value == "tech_specialist":
             ticket_type ="Заявка на Тех Специалиста"
+        else:
+            await interaction.response.send_message(
+                "Неизвестный тип заявки.",
+                ephemeral=True
+            )
+            return
 
         nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
         channel = await CreateTextChannel(nameTextChannel, interaction)

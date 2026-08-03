@@ -9,7 +9,7 @@ TicketRepository = TicketRepository()
 
 class TicketApplicationEmbed:
     @staticmethod
-    async def send(channel):
+    async def build():
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(
             accent_color=discord.Colour.brand_green()
@@ -79,12 +79,18 @@ class TicketApplicationEmbed:
         ))
 
         layout.add_item(container)
+                
+        return layout, SupportApplicationView()
+                
+    @staticmethod
+    async def send(channel):
+        layout = (await TicketApplicationEmbed.build())[0]
+        message = await channel.send(view=layout)
+        await channel.send(view=SupportApplicationView())
+        return message
 
-        await channel.send(view=layout)
-        await channel.send(view=StaffApplicationView())
 
-
-class StaffApplicationSelect(ui.Select):
+class SupportApplicationSelect(ui.Select):
     def __init__(self):
         options = [
             discord.SelectOption(
@@ -124,7 +130,7 @@ class StaffApplicationSelect(ui.Select):
             min_values=1,
             max_values=1,
             options=options,
-            custom_id="staff_application_select"
+            custom_id="support_application_select"
         )
 
     async def callback(self, interaction: discord.Interaction):
@@ -152,6 +158,12 @@ class StaffApplicationSelect(ui.Select):
 
         elif value == "other":
             ticket_type = "Другое обращение"
+        else:
+            await interaction.response.send_message(
+                "Неизвестный тип заявки.",
+                ephemeral=True
+            )
+            return
 
         nameTextChannel =f"Тикет-{ticket_type}-{(number + 1):04d}"
         channel = await CreateTextChannel(nameTextChannel, interaction)
@@ -186,8 +198,8 @@ class StaffApplicationSelect(ui.Select):
                     )   
 
 
-class StaffApplicationView(ui.View):
+class SupportApplicationView(ui.View):
     def __init__(self):
         super().__init__(timeout=None)
 
-        self.add_item(StaffApplicationSelect())
+        self.add_item(SupportApplicationSelect())

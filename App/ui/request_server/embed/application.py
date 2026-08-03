@@ -4,7 +4,7 @@ import discord
 
 class TicketApplicationEmbed():
     @staticmethod
-    async def send(channel):
+    async def build():
         layout = ui.LayoutView(timeout=None)
         container = ui.Container(accent_color=discord.Colour.brand_green())
 
@@ -57,5 +57,10 @@ class TicketApplicationEmbed():
 
         layout.add_item(container)
 
-        await channel.send(view=layout)
+        return layout
+
+    @staticmethod
+    async def send(channel):
+        layout = await TicketApplicationEmbed.build()
+        return await channel.send(view=layout)
 
