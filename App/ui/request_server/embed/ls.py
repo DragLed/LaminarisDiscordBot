@@ -17,7 +17,7 @@ class TicketLSEmbed():
 
         container.add_item(ui.TextDisplay(f"# {user.mention} Поздравляем! Ваша заявка была принята."))
         container.add_item(ui.TextDisplay(
-            "Для конформтной игры на сервере, пожалуйста, ознакомьтесь с https://discord.com/channels/1486895739580846092/1486895740595732483 если "
+            "Для комфортной игры на сервере, пожалуйста, ознакомьтесь с https://discord.com/channels/1486895739580846092/1486895740595732483, если "
             "у вас возникнут вопросы, не стесняйтесь обращаться в https://discord.com/channels/1486895739580846092/1486895740595732486."
             ))
         container.add_item(ui.Separator())

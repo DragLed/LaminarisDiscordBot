@@ -48,7 +48,7 @@ class TicketApplicationEmbed:
         container.add_item(ui.TextDisplay(
             "## 🔍 Перед открытием тикета\n\n"
 
-            "Рекомендуем сначала ознакомиться с каналом https://discord.com/channels/1486895739580846092/1486895740595732483 .\n"
+            "Рекомендуем сначала ознакомиться с каналом https://discord.com/channels/1486895739580846092/1486895740595732483.\n"
             "Возможно, ответ на ваш вопрос уже находится там."
         ))
 
@@ -136,9 +136,7 @@ class SupportApplicationSelect(ui.Select):
     async def callback(self, interaction: discord.Interaction):
         value = self.values[0]
 
-        await interaction.response.send_message(
-                            "Laminaris Bot рабоатает ...", ephemeral=True
-                        )
+        await interaction.response.defer(thinking=True, ephemeral=True)
 
         number = TicketRepository.count_tickets()
         created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -159,7 +157,7 @@ class SupportApplicationSelect(ui.Select):
         elif value == "other":
             ticket_type = "Другое обращение"
         else:
-            await interaction.response.send_message(
+            await interaction.followup.send(
                 "Неизвестный тип заявки.",
                 ephemeral=True
             )
