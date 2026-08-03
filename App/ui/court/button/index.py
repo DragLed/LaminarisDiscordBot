@@ -197,6 +197,7 @@ class CloseTicketBtn(ui.View):
                     closed_by=interaction.user.id,
                     status="Отклонён"
                 )
+        await LogsEmbed.send(interaction, self.ticket_id)
 
     @ui.button(label="Нет",row=0, style=discord.ButtonStyle.blurple)
     async def first_button_callback3(self, interaction, button):
