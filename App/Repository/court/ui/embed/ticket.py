@@ -2,10 +2,13 @@ from discord import ui
 import discord
 
 from Repository.database.TicketRepository import TicketRepository
-from datetime import datetime
 
-from config.ids import STAFF_ROLE as staff_role
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
+
+staff_role = os.getenv("STAFF_ROLE")
 
 TicketRepository = TicketRepository()
 

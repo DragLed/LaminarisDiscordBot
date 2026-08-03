@@ -4,10 +4,14 @@ from datetime import datetime
 
 from Repository.database.TicketRepository import TicketRepository
 
-from config.ids import LOG_CHANNEL_SERVER as LOGS
+import os
+from dotenv import load_dotenv
 
 TicketRepository = TicketRepository()
 
+load_dotenv()
+
+LOGS = os.getenv("LOG_CHANNEL_SERVER")
 class LogsEmbed():
     async def send(interaction, ticket_id):
 

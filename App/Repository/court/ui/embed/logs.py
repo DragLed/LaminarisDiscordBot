@@ -4,7 +4,12 @@ from datetime import datetime
 
 from Repository.database.TicketRepository import TicketRepository
 
-from config.ids import LOG_CHANNEL_COURT as LOGS
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+LOGS = os.getenv("LOG_CHANNEL_COURT")
 
 TicketRepository = TicketRepository()
 

@@ -1,6 +1,12 @@
 import discord
+import os
 
-from config.ids import STAFF_ROLE as staff_role
+from dotenv import load_dotenv
+
+load_dotenv()
+
+staff_role = os.getenv("STAFF_ROLE")
+
 
 
 async def CreateTextChannel(name: str, interaction: discord.Interaction):

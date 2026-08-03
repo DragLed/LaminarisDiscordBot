@@ -4,13 +4,21 @@ from datetime import datetime
 
 from Repository.court.ui.embed.logs import LogsEmbed
 from Repository.court.ui.embed.ticket import TicketEmbed
+import os
+from dotenv import load_dotenv
 
-from config.ids import MEMBER_ROLE as member_role
-from config.ids import STAFF_ROLE as staff_role
 
 from Repository.database.TicketRepository import TicketRepository
 
 from Repository.court.ui.modal.index import TicketModal, TicketEditModal
+
+
+load_dotenv()
+
+member_role = os.getenv("MEMBER_ROLE")
+staff_role = os.getenv("STAFF_ROLE")
+court_role = os.getenv("COURT_ROLE")
+
 
 TicketRepository = TicketRepository()
 class CreateTicketButton(ui.Button):
@@ -73,7 +81,7 @@ class TakeToWorkTicketButton(ui.Button):
         self.ticket_id = ticket_id
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(staff_role) 
+        owner_role = interaction.guild.get_role(court_role) 
         
         if owner_role in interaction.user.roles:
             
@@ -113,9 +121,10 @@ class ClaimTicketButton(ui.Button):
         self.ticket_id = ticket_id
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(staff_role) 
+        owner_role_court = interaction.guild.get_role(court_role) 
+        owner_role_staff = interaction.guild.get_role(staff_role) 
 
-        if owner_role in interaction.user.roles:
+        if owner_role_court in interaction.user.roles or owner_role_staff in interaction.user.roles:
             await interaction.response.send_message("Подтвердите принятие тикета",view=ClaimTicketBtn(self.ticket_id), ephemeral=True)
         else:
             await interaction.response.send_message("Недостаточно прав", ephemeral=True)
@@ -157,9 +166,10 @@ class CloseTicketButton(ui.Button):
         self.ticket_id = ticket_id
 
     async def callback(self, interaction: discord.Interaction):
-        owner_role = interaction.guild.get_role(staff_role) 
-        
-        if owner_role in interaction.user.roles:
+        owner_role_court = interaction.guild.get_role(court_role) 
+        owner_role_staff = interaction.guild.get_role(staff_role) 
+
+        if owner_role_court in interaction.user.roles or owner_role_staff in interaction.user.roles:
             await interaction.response.send_message("Подтвердите отклонение тикета",view=CloseTicketBtn(self.ticket_id), ephemeral=True)
         else:
             await interaction.response.send_message("Недостаточно прав", ephemeral=True)

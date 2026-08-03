@@ -6,11 +6,14 @@ from Repository.tickets_simple.ui.embed.ticket import TicketEmbed
 from Repository.database.TicketRepository import TicketRepository
 from datetime import datetime
 
-from config.ids import STAFF_ROLE as staff_role
-
+import os
+from dotenv import load_dotenv
 
 TicketRepository = TicketRepository()
 
+load_dotenv()
+
+staff_role = os.getenv("STAFF_ROLE")
 
 class ClaimTicketButton(ui.Button):
     def __init__(self, ticket_id):

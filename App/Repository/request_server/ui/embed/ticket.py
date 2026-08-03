@@ -5,11 +5,14 @@ from Repository.database.TicketRepository import TicketRepository
 
 from config.ids import STAFF_ROLE as staff_role
 
+import os
+from dotenv import load_dotenv
 
 TicketRepository = TicketRepository()
 
+load_dotenv()
 
-
+staff_role = os.getenv("STAFF_ROLE")
 class TicketEmbed():
 
     

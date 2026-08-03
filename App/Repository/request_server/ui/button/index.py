@@ -7,13 +7,18 @@ from Repository.request_server.ui.embed.ls import  TicketLSEmbed
 from Repository.request_server.ui.embed.logs import LogsEmbed
 from Repository.request_server.ui.embed.ticket import TicketEmbed
 
-from config.ids import UNVERIFIED_ROLE as old_member_role
-from config.ids import MEMBER_ROLE as member_role
-from config.ids import STAFF_ROLE as staff_role
+import os
+from dotenv import load_dotenv
 
 from Repository.database.TicketRepository import TicketRepository
 
 from Repository.request_server.ui.modal.index import TicketModal, TicketEditModal
+
+load_dotenv()
+
+old_member_role = os.getenv("UNVERIFIED_ROLE")
+member_role = os.getenv("MEMBER_ROLE")
+staff_role = os.getenv("STAFF_ROLE")
 
 TicketRepository = TicketRepository()
 class CreateTicketButton(ui.Button):
